@@ -83,6 +83,8 @@ class Articles extends BaseController
 
         $article->fill($this->request->getPost());
 
+        $article->__unset("_method");
+
         if (! $article->hasChanged()){
             return redirect()->back()
                              ->with("message", "Nothing to update.");
@@ -99,21 +101,22 @@ class Articles extends BaseController
                          ->withInput();
     }
 
+    public function confirmDelete($id) {
+        $article = $this->getArticleOr404($id);
+
+        return view("Articles/delete", ["article" => $article]);
+    }
+
     public function delete($id)
     {
         $article = $this->getArticleOr404($id);
-
-        if ($this->request->is("post")) {
             
-            $this->model->delete($id);
+        $this->model->delete($id);
 
-            return redirect()->to("articles")
-                             ->with("message", "Article deleted.");
-        }
+        return redirect()->to("articles")
+                         ->with("message", "Article deleted.");
+        
 
-        return view("Articles/delete", [
-            "article" => $article
-        ]);
     }
 
     private function getArticleOr404($id): Article
