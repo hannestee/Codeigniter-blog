@@ -1,4 +1,14 @@
-# CodeIgniter 4 Application Starter
+
+# CodeIgniter Blog.
+
+Basic blog with Crud operations. Articles are saved into a MySQL Database. Forms have validation.
+
+
+
+
+
+
+## CodeIgniter 4 Application Starter
 
 ## What is CodeIgniter?
 
